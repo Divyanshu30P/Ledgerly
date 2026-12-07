@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9"><meta name="description" content="Ledgerly brings business transactions, inventory, customer balances and useful insights into one clear workspace.">
+  <title>Ledgerly — Business, in perspective</title><link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">L</span><span>ledgerly<span class="brand-dot">.</span></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav>
+      <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+      <button class="nav-link" data-view="transactions"><span class="nav-icon">↗</span> Transactions</button>
+      <button class="nav-link" data-view="inventory"><span class="nav-icon">▦</span> Inventory</button>
+      <button class="nav-link" data-view="customers"><span class="nav-icon">♧</span> Customers</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">✦</div><strong>Make better moves.</strong><p>Turn everyday activity into a clearer picture of your business.</p><button id="openAssistant" class="help-link">Ask Ledgerly <span>↗</span></button></div>
+      <div class="profile"><div class="avatar">JD</div><div><strong>Jordan Davis</strong><small>Business owner</small></div><span class="profile-more">···</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+      <div class="top-actions"><span class="live-dot"></span><span class="sync-label">All changes saved</span><select id="currencySelect" class="currency-select" aria-label="Display currency"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="CAD">CAD $</option><option value="AUD">AUD $</option><option value="CHF">CHF</option><option value="SGD">SGD $</option><option value="JPY">JPY ¥</option></select><button class="icon-button" title="Notifications">♧</button><div class="top-avatar">JD</div></div>
+    </header>
+
+    <section class="view active" id="view-overview">
+      <div class="page-heading">
+        <div><div class="eyebrow" id="todayLabel">YOUR BUSINESS AT A GLANCE</div><h1>Good to see you, Jordan <span class="wave">✳</span></h1><p>Here's what's happening across your business.</p></div>
+        <div class="heading-actions"><button class="button button-light" id="exportBtn">↓ <span>Export</span></button><button class="button button-dark" id="newTransaction">＋ New transaction</button></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Revenue this month</span><span class="stat-symbol green">↗</span></div><div class="stat-value" id="incomeStat">$0.00</div><div class="stat-foot"><span class="trend positive">↗ Updated live</span><span>Income</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Expenses this month</span><span class="stat-symbol orange">↘</span></div><div class="stat-value" id="expenseStat">$0.00</div><div class="stat-foot"><span class="trend neutral">Tracked activity</span><span>Outflow</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Net result</span><span class="stat-symbol violet">◈</span></div><div class="stat-value" id="profitStat">$0.00</div><div class="stat-foot"><span class="trend positive">Revenue − expenses</span><span>This month</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Outstanding</span><span class="stat-symbol blue">◷</span></div><div class="stat-value" id="outstandingStat">$0.00</div><div class="stat-foot"><span class="trend neutral" id="stockFoot">0 items need attention</span><span>Receivables</span></div></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel performance-panel"><div class="panel-heading"><div><h2>Performance</h2><p>Your income and expenses over the last 7 days</p></div><span class="period-pill">Last 7 days⌄</span></div><div class="chart-legend"><span><i class="legend-dot income-dot"></i> Income</span><span><i class="legend-dot expense-dot"></i> Expenses</span></div><div class="chart-wrap"><canvas id="performanceChart" height="220"></canvas></div></article>
+        <article class="panel insight-panel"><div class="panel-heading"><div><span class="ai-kicker">✦ LEDGERLY INSIGHTS</span><h2>A little perspective.</h2></div><span class="sparkle">✧</span></div><div id="insightContent" class="insight-content"><p>Gathering your latest business activity…</p></div><button class="text-button" id="insightAssistant">Explore with assistant <span>→</span></button></article>
+      </div>
+      <article class="panel recent-panel"><div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest business activity</p></div><button class="text-button" data-goto="transactions">View all <span>→</span></button></div><div class="table-scroll"><table><thead><tr><th>DESCRIPTION</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="recentRows"></tbody></table></div></article>
+    </section>
+
+    <section class="view" id="view-transactions">
+      <div class="page-heading"><div><div class="eyebrow">YOUR MONEY, IN MOTION</div><h1>Transactions</h1><p>Keep track of every dollar coming in and going out.</p></div><div class="heading-actions"><button class="button button-light" id="exportBtn2">↓ Export CSV</button><button class="button button-dark" id="newTransaction2">＋ New transaction</button></div></div>
+      <article class="panel full-panel"><div class="panel-heading"><div><h2>All activity</h2><p>A complete record of your business transactions.</p></div><div class="filter-wrap"><input id="transactionSearch" class="search-input" placeholder="⌕  Search transactions"></div></div><div class="table-scroll"><table><thead><tr><th>DESCRIPTION</th><th>TYPE</th><th>CATEGORY</th><th>DATE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div></article>
+    </section>
+
+    <section class="view" id="view-inventory">
+      <div class="page-heading"><div><div class="eyebrow">KNOW WHAT YOU HAVE</div><h1>Inventory</h1><p>A simple view of the products you have on hand.</p></div><div class="heading-actions"><button class="button button-dark" id="addInventory">＋ Add item</button></div></div>
+      <div class="mini-stats"><div class="mini-stat"><span>Total products</span><strong id="productCount">0</strong></div><div class="mini-stat"><span>Units in stock</span><strong id="unitCount">0</strong></div><div class="mini-stat"><span>Need reordering</span><strong id="reorderCount">0</strong></div></div>
+      <article class="panel full-panel"><div class="panel-heading"><div><h2>Product list</h2><p>Update quantities as stock moves.</p></div></div><div class="table-scroll"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>UNIT PRICE</th><th>QUANTITY</th><th>STATUS</th><th></th></tr></thead><tbody id="inventoryRows"></tbody></table></div></article>
+    </section>
+
+    <section class="view" id="view-customers">
+      <div class="page-heading"><div><div class="eyebrow">THE PEOPLE BEHIND THE BUSINESS</div><h1>Customers</h1><p>Keep customer details and outstanding balances together.</p></div><div class="heading-actions"><button class="button button-dark" id="addCustomer">＋ Add customer</button></div></div>
+      <article class="panel full-panel"><div class="panel-heading"><div><h2>Customer directory</h2><p>A useful overview of your customer relationships.</p></div></div><div class="table-scroll"><table><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>OUTSTANDING BALANCE</th><th></th></tr></thead><tbody id="customerRows"></tbody></table></div></article>
+    </section>
+    <footer class="footer"><span>© 2026 Ledgerly</span><span>Built for a clearer way of doing business.</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div></div>
+</div>
+<aside class="assistant-drawer" id="assistantDrawer">
+  <div class="drawer-head"><div><span class="ai-kicker">✦ YOUR BUSINESS SIDEKICK</span><h2>Ask Ledgerly</h2></div><button id="closeAssistant">×</button></div>
+  <p class="drawer-intro">Describe a business transaction in plain language. I'll turn it into a draft for you to review.</p>
+  <div class="assistant-example"><span>TRY SOMETHING LIKE</span><button class="example-prompt">“Received 240 from a client for design work”</button><button class="example-prompt">“Spent 85 on packaging supplies”</button></div>
+  <div id="assistantResponse" class="assistant-response"></div>
+  <div class="assistant-input-area"><textarea id="assistantInput" placeholder="Tell me what happened…"></textarea><button id="sendAssistant" class="button button-dark">Generate draft ↗</button><small>Review every suggestion before saving. If an AI provider is configured, only this message is sent for extraction; otherwise local parsing is used.</small></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
